@@ -12,7 +12,10 @@ apt update && apt install -y jq \
 
 mkdir -p prefix/usr/bin/
 URL=$(curl -s "https://api.github.com/repos/gtsteffaniak/filebrowser/releases/tags/$VERSION" | jq -r '.assets[]|select(.name == "linux-arm-7-filebrowser.tar.gz")|.browser_download_url')
-curl -L "$URL" --output prefix/usr/bin/filebrowser-quantum
+
+curl -LJO "$URL"
+tar xvf linux-arm-7-filebrowser.tar.gz -C /tmp
+find /tmp -type f -name filebrowser -exec mv {} prefix/usr/bin/filebrowser-quantum \;
 
 cat <<EOF > "$PKG_NAME.control"
 Section: utils
